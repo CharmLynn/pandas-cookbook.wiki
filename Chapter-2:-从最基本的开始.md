@@ -47,3 +47,59 @@
 
     complaints[:5]
     内容省略
+
+也可以把这两个内容合并，并且与位置无关
+
+    complaints['Complaint Type'][:5]
+    complaints[:5]['Complaint Type']
+
+
+### 2.3 设置多列
+
+如果我们仅仅想知道complaint type 和 the borough 而不关注其他信息，pandas对选择数据集列的子集非常容易，只要检索需要的列即可。
+
+
+    complaints[['Complaint Type', 'Borough']]
+-------------
+
+                       Complaint Type          Borough
+    0         Noise - Street/Sidewalk         QUEENS
+    1                 Illegal Parking         QUEENS
+    2              Noise - Commercial      MANHATTAN
+    3                 Noise - Vehicle      MANHATTAN
+    4                          Rodent      MANHATTAN
+    ...
+    85552    Traffic Signal Condition       BROOKLYN
+    85553            Derelict Vehicle       BROOKLYN
+    85554                Construction         QUEENS
+    85555  For Hire Vehicle Complaint      MANHATTAN
+    
+    [85556 rows x 2 columns]
+
+
+2.4 查找最常见的“complaint type” （反馈类型）
+
+这绝对是非常简单的问题，只要用.value_count函数即可完成
+
+    complaints['Complaint Type'].value_counts()
+--------------------------------------------------
+    HEATING                                 13409
+    GENERAL CONSTRUCTION                     5642
+    Street Light Condition                   5320
+    PLUMBING                                 4110
+    DOF Literature Request                   3952
+    PAINT - PLASTER                          3885
+    Blocked Driveway                         3458
+    NONCONST                                 2981
+    Street Condition                         2501
+    ....
+    Invitation                                  1
+    Tunnel Condition                            1
+    Poison Ivy                                  1
+    Snow                                        1
+    DFTA Literature Request                     1
+    Trans Fat                                   1
+    Municipal Parking Facility                  1
+    DHS Income Savings Requirement              1
+    DWD                                         1
+    Name: Complaint Type, dtype: int64
