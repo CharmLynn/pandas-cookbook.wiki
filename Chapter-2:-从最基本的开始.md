@@ -103,3 +103,15 @@
     DHS Income Savings Requirement              1
     DWD                                         1
     Name: Complaint Type, dtype: int64
+
+如果查看top10 
+
+    complaints['Complaint Type'].value_counts()[:10]
+    结果省略
+
+为了达到最好的结果，我们可以plot
+   
+    complaints['Complaint Type'].value_counts()[:10].plot(kind='bar')
+
+
+    
